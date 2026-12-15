@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0d0f">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fit Tank">
+<meta name="description" content="Home, gym and bouldering workouts plus a calorie tracker. Built for your phone.">
+<title>Fit Tank</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+
+<nav class="tabbar" aria-label="Sections">
+  <button class="tab" data-act="tab" data-tab="today"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Today</span></button>
+  <button class="tab" data-act="tab" data-tab="train"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg><span>Train</span></button>
+  <button class="tab" data-act="tab" data-tab="food"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 21v-8m0 0c-2 0-3-2-3-5s1-5 3-5v10z"/></svg><span>Food</span></button>
+  <button class="tab" data-act="tab" data-tab="log"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>Log</span></button>
+</nav>
+
+<section id="screen" aria-modal="true" role="dialog"></section>
+<div id="sheet"></div>
+<div id="toast" role="status"></div>
+<input type="file" id="import-file" accept="application/json,.json" hidden>
+
+<script src="app.js"></script>
+</body>
+</html>
