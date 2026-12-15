@@ -1,11 +1,13 @@
 import './styles/base.css';
 import './styles/components.css';
+import './styles/workout.css';
 import { registerSW } from 'virtual:pwa-register';
 import { load } from './store';
 import { applyTheme, bindEvents, render } from './ui/app';
 import { bindImport } from './views/settings';
 import './views/home';
 import './views/workout';
+import './views/builder';
 import './views/food';
 
 async function start(): Promise<void> {
