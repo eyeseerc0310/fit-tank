@@ -1,13 +1,17 @@
 import './styles/base.css';
 import './styles/components.css';
 import './styles/workout.css';
+import './styles/player.css';
 import { registerSW } from 'virtual:pwa-register';
 import { load } from './store';
 import { applyTheme, bindEvents, render } from './ui/app';
 import { bindImport } from './views/settings';
+import { resumeOnStart } from './views/player';
 import './views/home';
 import './views/workout';
 import './views/builder';
+import './views/player';
+import './views/history';
 import './views/food';
 
 async function start(): Promise<void> {
@@ -23,6 +27,7 @@ async function start(): Promise<void> {
   applyTheme();
   render();
   document.documentElement.classList.add('ready');
+  resumeOnStart();
 }
 void start();
 

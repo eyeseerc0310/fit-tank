@@ -5,7 +5,7 @@ import { PLANS } from '../data/plans';
 import { html, type Html } from '../lib/html';
 import { icon } from '../lib/icons';
 import { DAYS, fmtDur, plural, uid, weekday } from '../lib/util';
-import { estimate, findExercises, FOCUS_LABEL, fromTemplate, getEx, groupsFor, itemText, planById, quickBuild, type Focus } from '../library';
+import { estimate, findExercises, makeItem, newWorkout, FOCUS_LABEL, fromTemplate, getEx, groupsFor, itemText, planById, quickBuild, type Focus } from '../library';
 import { deleteWorkout, saveWorkout, state } from '../store';
 import { AREAS, AREA_LABEL, EQUIP_LABEL, type Area, type Exercise, type Workout } from '../types';
 import { actions, ask, closeSheet, inputs, openScreen, openSheet, pageHead, registerSheet, registerTab, render, renderSheet, renderTab, toast, ui, type Layer, $ } from '../ui/app';
@@ -42,6 +42,7 @@ registerTab('workout', () => {
       <button class="btn plain" data-act="quick-open">${icon('bolt')} Quick build</button>
     </div>
 
+    ${a === 'boulder' ? projectsBlock() : ''}
     <h2 class="label">My workouts</h2>
     ${mine.length ? html`<ul class="wlist">${mine.map(workoutRow)}</ul>` : html`<p class="empty-line">Nothing saved yet. Build one, or save a plan below.</p>`}
 
@@ -60,6 +61,15 @@ registerTab('workout', () => {
       <button class="link-btn" data-act="open-settings">${state.settings.equipment.length ? state.settings.equipment.map(e => EQUIP_LABEL[e]).join(', ') : 'No equipment'}</button></div>` : ''}
     <div class="js-lib">${libList(findExercises({ area: a, q: lib.q, group: lib.group, equipOnly: lib.equipOnly }), a)}</div>`;
 });
+
+function projectsBlock(): Html {
+  const ps = state.projects.filter(p => p.status === 'active');
+  const sent = state.projects.filter(p => p.status === 'sent').length;
+  return html`<h2 class="label">Projects${sent ? html` <small class="faint">· ${sent} sent</small>` : ''}</h2>
+    ${ps.length ? html`<ul class="wlist">${ps.map(p => html`<li class="wrow"><button class="wrow-main" data-act="proj-sheet" data-id="${p.id}"><b><span class="g-pill">${p.grade}</span>${p.name}</b>
+      <small>${plural(p.attempts, 'attempt')}${p.notes ? ` · ${p.notes.slice(0, 40)}${p.notes.length > 40 ? '…' : ''}` : ''}</small></button></li>`)}</ul>`
+    : html`<p class="empty-line">Climbs you log as “Project” show up here with notes and attempts.</p>`}`;
+}
 
 export function libList(list: Exercise[], a: Area, picked?: string[]): Html {
   if (!list.length) return html`<p class="empty-line">No exercises match.</p>`;
@@ -176,7 +186,7 @@ actions({
   'plan-preview'(el) { openSheet({ name: 'plan-preview', plan: el.dataset.plan, i: el.dataset.i }); },
   'ex-sheet'(el) {
     const cur = ui.sheet;
-    openSheet({ name: 'exercise', id: el.dataset.id, back: cur ?? undefined, swap: el.dataset.nav ? cur?.swap : undefined });
+    openSheet({ name: 'exercise', id: el.dataset.id, back: cur ?? undefined, swap: el.dataset.swap ? true : el.dataset.nav ? cur?.swap : undefined });
   },
   'sheet-back'() { const b = ui.sheet?.back as Layer | undefined; if (b) openSheet(b); else closeSheet(); },
   'toggle-day'(el) {
@@ -217,6 +227,11 @@ actions({
   'plan-start'(el) {
     const p = planById(el.dataset.plan!)!;
     startWorkout(fromTemplate(p.workouts[Number(el.dataset.i)], p.area, p.id), null);
+  },
+  'climb-now'() {
+    const w = newWorkout('boulder', 'Bouldering');
+    w.items = [makeItem('climb')];
+    startWorkout(w, null);
   },
   start(el) { const w = findW(el.dataset.id); if (w) startWorkout(w, w.id); },
   'quick-open'() { openSheet({ name: 'quick', minutes: 20, area: ui.area, focus: 'full' }); },

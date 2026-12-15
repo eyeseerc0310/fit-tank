@@ -114,7 +114,7 @@ em { font-style: normal; }
 .seg-sm { background: var(--s2); border-radius: 12px; padding: 3px; }
 .seg-sm button { min-height: 36px; font-size: 14px; border-radius: 9px; }
 .seg-sm button.on { background: var(--text); color: var(--bg); }
-.area-seg { position: sticky; top: calc(var(--safe-t) + 6px); z-index: 5; margin-bottom: 16px; box-shadow: 0 0 0 8px var(--bg), 0 -24px 0 8px var(--bg); }
+.area-seg { position: sticky; top: calc(var(--safe-t) + 6px); z-index: 5; margin-bottom: 16px; box-shadow: 0 0 0 6px var(--bg); }
 .area-seg button { font: 800 19px/1 var(--disp); text-transform: uppercase; letter-spacing: .03em; min-height: 46px; }
 .area-seg button.on { background: var(--accent); color: var(--on-accent); }
 
